@@ -421,4 +421,11 @@ export const PHILOSOPHICAL_PILLARS: ConceptHighlight[] = [
     chapterSlug: 'capitulo-4',
     summary: 'Encarar desafios e objetivos com a mente aberta, livre da vaidade, da comparação e do medo de errar em público.',
   },
+  {
+    name: 'Zanshin',
+    subtitle: 'A Mente que Permanece',
+    chapterNumber: 4,
+    chapterSlug: 'capitulo-4',
+    summary: 'Sustentar a atenção, a compostura e a disciplina serena mesmo após a ação ser executada, mantendo o foco contínuo.',
+  },
 ];
