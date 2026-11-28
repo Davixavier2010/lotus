@@ -277,11 +277,6 @@ export const CHAPTERS: ChapterData[] = [
       src: '/ilustracoes/cap4-alvo.jpg',
       alt: 'Ilustração em aquarela tradicional e sumi-ê de um alvo de Kyudo com anéis concêntricos vermelhos e dourados, flecha no centro exato e duas flechas no chão.',
     },
-    closingIllustration: {
-      src: '/ilustracoes/cap4-caderno.jpg',
-      alt: 'Ilustração original do caderno do autor para o Capítulo IV: A Flecha e o Silêncio com o alvo de Kyudo.',
-      fullBleed: false,
-    },
     storyParagraphs: [
       'Durante sete anos, Kenji treinou no pátio do templo até atingir a perfeição técnica. A cinquenta passos, suas flechas cravavam sempre no centro, e o orgulho crescia em silêncio no seu peito.',
       'Certa tarde, abordou o velho mentor:\n— Mestre, já domino a postura e o vento. O que mais me falta para ser considerado um mestre?\n— Você acerta o alvo, mas ainda não sabe disparar — respondeu o velho. — Volte esta noite, sem lua, com apenas uma flecha.',
