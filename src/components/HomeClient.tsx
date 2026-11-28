@@ -109,15 +109,9 @@ export function HomeClient() {
                 </span>
               </div>
 
-              {/* Título Artístico Lótus (Lettering Original do Autor) */}
-              <div className="relative my-2 max-w-[340px] sm:max-w-[420px]">
-                <img
-                  src="/images/lotus-title-hero.jpg"
-                  alt="Lótus — Tipografia artística em nanquim, bambu e pétalas carmim"
-                  className="washi-plate w-full object-contain mix-blend-multiply"
-                />
-                <h1 className="sr-only">Lótus</h1>
-              </div>
+              <h1 className="font-serif-editorial text-5xl font-medium tracking-[-0.03em] text-[#000000] sm:text-7xl">
+                Lótus
+              </h1>
 
               <blockquote className="mt-7 max-w-[54ch] border-l border-[#C82E36] pl-5 font-serif-editorial text-xl leading-relaxed text-[#141416] sm:text-2xl">
                 “{BOOK_PREFACE.lead}”
