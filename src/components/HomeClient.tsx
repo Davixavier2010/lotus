@@ -286,8 +286,7 @@ export function HomeClient() {
                 Mapa dos Pilares Filosóficos
               </h2>
               <p className="mt-3 text-base leading-relaxed text-[#4A463F]">
-                Explore os 13 conceitos orientais presentes nos três primeiros
-                capítulos de Lótus e acesse diretamente a reflexão de cada um.
+                Explore os conceitos orientais presentes nos capítulos de Lótus e acesse diretamente a reflexão e as artes de cada um.
               </p>
             </div>
 

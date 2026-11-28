@@ -79,11 +79,38 @@ export const ZEN_QUOTES: ZenQuote[] = [
   {
     quote:
       'O silêncio não é a ausência de som, mas a presença da atenção plena em cada respiração.',
-    source: 'Capítulo 3: Os Peixes e o Rio',
+    source: 'Capítulo 3: A Alegria dos Peixes, Yin Yang',
     concept: 'Zen & Dhyana',
     conceptMeaning: 'O cultivo da clareza mental além das distrações e excesso de telas.',
     chapterSlug: 'capitulo-3',
     chapterNumber: 3,
+  },
+  {
+    quote:
+      'Enquanto houver ego e medo de errar, haverá distância entre você e o alvo. Volte a ser o garoto do primeiro dia.',
+    source: 'Capítulo 4: A Flecha e o Silêncio',
+    concept: 'Shoshin',
+    conceptMeaning: 'A mente de principiante: agir com humildade, livre da vaidade e sem nada a provar.',
+    chapterSlug: 'capitulo-4',
+    chapterNumber: 4,
+  },
+  {
+    quote:
+      'O maior obstáculo entre você e o seu objetivo raramente é a falta de capacidade, mas o excesso de ruído interno.',
+    source: 'Capítulo 4: A Flecha e o Silêncio',
+    concept: 'Zanshin & Foco',
+    conceptMeaning: 'Atenção sustentada e mente limpa antes, durante e após a execução de cada ação.',
+    chapterSlug: 'capitulo-4',
+    chapterNumber: 4,
+  },
+  {
+    quote:
+      'Sua técnica é perfeita. O problema é que você ainda está tentando provar que é bom.',
+    source: 'Capítulo 4: A Flecha e o Silêncio',
+    concept: 'Zen & Desapego',
+    conceptMeaning: 'Abandonar a obsessão por validação externa para alcançar a determinação pura.',
+    chapterSlug: 'capitulo-4',
+    chapterNumber: 4,
   },
 ];
 

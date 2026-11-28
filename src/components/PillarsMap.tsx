@@ -7,11 +7,35 @@ import { PHILOSOPHICAL_PILLARS, type ConceptHighlight } from '@/data/lotus-conte
 import { ArrowUpRight } from 'lucide-react';
 
 const CHAPTER_FILTERS = [
-  { label: 'Todos os 13 pilares', value: 0 },
+  { label: 'Todos os pilares', value: 0 },
   { label: 'Capítulo 1', value: 1 },
   { label: 'Capítulo 2', value: 2 },
   { label: 'Capítulo 3', value: 3 },
+  { label: 'Capítulo 4', value: 4 },
 ];
+
+const CHAPTER_ARTWORKS: Record<number, { src: string; alt: string; title: string }> = {
+  1: {
+    src: '/ilustracoes/cap1-samurai.jpg',
+    alt: 'Ilustração do Mestre de Chá e o Samurai',
+    title: 'Capítulo 1 — O Mestre de Chá e o Samurai',
+  },
+  2: {
+    src: '/ilustracoes/cap2-balsa.jpg',
+    alt: 'Ilustração da Balsa de Tsukahara Bokuden',
+    title: 'Capítulo 2 — A Balsa de Tsukahara Bokuden',
+  },
+  3: {
+    src: '/ilustracoes/cap3-peixes.jpg',
+    alt: 'Ilustração da Alegria dos Peixes Yin Yang',
+    title: 'Capítulo 3 — A Alegria dos Peixes, Yin Yang',
+  },
+  4: {
+    src: '/ilustracoes/cap4-alvo.jpg',
+    alt: 'Ilustração do Alvo e Flecha de Kyudo no escuro',
+    title: 'Capítulo 4 — A Flecha e o Silêncio',
+  },
+};
 
 export function PillarsMap() {
   const shouldReduceMotion = useReducedMotion();
@@ -136,6 +160,22 @@ export function PillarsMap() {
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
+
+          {/* Arte do Capítulo associado ao pilar selecionado */}
+          {CHAPTER_ARTWORKS[activePillar.chapterNumber] && (
+            <div className="mt-6 border-t border-[#141416]/10 pt-5">
+              <span className="block text-[11px] font-medium uppercase tracking-wider text-[#4A463F]">
+                Arte do Capítulo {activePillar.chapterNumber}
+              </span>
+              <div className="mt-2.5 overflow-hidden rounded-lg border border-[#141416]/15 bg-[#F4EEDE]/80 p-2">
+                <img
+                  src={CHAPTER_ARTWORKS[activePillar.chapterNumber].src}
+                  alt={CHAPTER_ARTWORKS[activePillar.chapterNumber].alt}
+                  className="washi-plate max-h-[170px] w-full object-contain mix-blend-multiply transition-transform hover:scale-102"
+                />
+              </div>
+            </div>
+          )}
         </motion.div>
       </div>
     </div>
