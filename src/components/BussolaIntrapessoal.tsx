@@ -56,6 +56,16 @@ const MIND_STATES: MindStateOption[] = [
     chapterTitle: 'A Alegria dos Peixes, Yin Yang',
     chapterSlug: 'capitulo-3',
   },
+  {
+    id: 'obstinacao',
+    label: 'Cobrança por perfeição técnica, medo de errar ou ego',
+    concepts: ['Shoshin', 'Zanshin'],
+    summary:
+      'Silenciar o ruído interno e a vaidade antes de agir com a mente de principiante (Shoshin), mantendo a atenção serena mesmo após o disparo (Zanshin).',
+    chapterNumber: 4,
+    chapterTitle: 'A Flecha e o Silêncio',
+    chapterSlug: 'capitulo-4',
+  },
 ];
 
 export function BussolaIntrapessoal() {

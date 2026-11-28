@@ -266,6 +266,65 @@ export const CHAPTERS: ChapterData[] = [
       },
     ],
   },
+  {
+    number: 4,
+    slug: 'capitulo-4',
+    title: 'A Flecha e o Silêncio',
+    pagesLabel: 'Páginas: 31 a (em aberto)',
+    originNote: 'Japão (século XVI ao XX), baseado na tradição do Kyudo e nos ensinamentos do Zen-budismo registrados por Eugen Herrigel.',
+    concepts: ['Shoshin', 'Zanshin'],
+    openingIllustration: {
+      src: '/ilustracoes/cap4-alvo.jpg',
+      alt: 'Ilustração em aquarela tradicional e sumi-ê de um alvo de Kyudo com anéis concêntricos vermelhos e dourados, flecha no centro exato e duas flechas no chão.',
+    },
+    closingIllustration: {
+      src: '/ilustracoes/cap4-caderno.jpg',
+      alt: 'Ilustração original do caderno do autor para o Capítulo IV: A Flecha e o Silêncio com o alvo de Kyudo.',
+      fullBleed: false,
+    },
+    storyParagraphs: [
+      'Durante sete anos, Kenji treinou no pátio do templo até atingir a perfeição técnica. A cinquenta passos, suas flechas cravavam sempre no centro, e o orgulho crescia em silêncio no seu peito.',
+      'Certa tarde, abordou o velho mentor:\n— Mestre, já domino a postura e o vento. O que mais me falta para ser considerado um mestre?\n— Você acerta o alvo, mas ainda não sabe disparar — respondeu o velho. — Volte esta noite, sem lua, com apenas uma flecha.',
+      'Na hora marcada, o pátio era breu puro. O mestre acendeu um incenso e o fincou no centro do alvo. Na distância, restou apenas uma brasa vermelha, lançando um brilho mínimo sobre a palha enquanto um fio de fumaça branca subia na brisa.\n— Acerte — ordenou.',
+      'Kenji puxou a corda, calculando a distância e o desvio da fumaça. Não posso errar diante dele, pensou. Soltou a flecha, que atingiu a madeira longe do centro.\n— O vento mudou! Dê-me outra flecha — pediu, frustrado.\n— Sua técnica é perfeita, Kenji. O problema é que você ainda está tentando acertar. Volte amanhã.',
+      'Na noite seguinte, não havia incenso, nem luz, nem fumaça. Apenas escuridão absoluta.\n— O alvo está no mesmo lugar — disse o mestre. — Dispare.',
+      'Sem referência visual, todas as certezas de Kenji desmoronaram. Ele baixou o arco.\n— É impossível. Como acertar o que não vejo?\n— Você treinou anos para provar que é bom — respondeu o mestre. — Enquanto houver ego e medo de errar, haverá distância entre você e o alvo. Esqueça os sete anos. Volte a ser o garoto do primeiro dia e seja apenas a intenção.',
+      'Kenji fechou os olhos e esvaziou a mente. Abandonou a vaidade, ergueu o arco e sentiu o alvo existir na escuridão. Puxou a corda sem cálculo e soltou a flecha. Mesmo depois que o som sumiu na noite, permaneceu imóvel, com o corpo e a mente totalmente presentes no disparo.',
+      'O mestre acendeu uma lanterna e caminhou até o alvo: a flecha estava cravada no centro exato.\n— Agora, Kenji, você finalmente começou a aprender.',
+    ],
+    reflectionBlocks: [
+      {
+        type: 'paragraph',
+        text: 'Este conto tem suas raízes na tradição do Kyudo (o caminho do arco) e do Zen-budismo japonês, cujos ensinamentos se consolidaram a partir do século XVI. A história ganhou fama mundial em 1948, quando o filósofo Eugen Herrigel publicou os relatos de seu treinamento com mestres arqueiros no Japão, transformando a cena do disparo no escuro em um clássico sobre a busca pela maestria.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Por trás da jornada de Kenji, existe uma lição direta sobre obstinação e foco: a técnica sozinha tem um limite. Quando o esforço passa a ser alimentado pela vaidade ou pelo medo de errar, o ego cria ruído e nos afasta do nosso objetivo. Para quebrar essa barreira e alcançar a determinação pura, o conto aponta primeiro para um estado mental essencial conhecido como Shoshin.',
+      },
+      {
+        type: 'concept',
+        conceptName: 'Shoshin',
+        text: 'É a "mente de principiante". Significa encarar qualquer objetivo com a mente aberta, limpa e livre do ego ou da hesitação de quem acha que já sabe tudo. No breu absoluto, Kenji só consegue acertar quando abandona o peso dos seus sete anos de treino e volta a ser o aprendiz do primeiro dia. Nos dias de hoje, vivemos cercados pela pressão de parecer especialistas o tempo todo. Seja nos estudos, no trabalho ou sob o olhar constante das redes sociais, o medo de errar em público e a ansiedade por aprovação funcionam exatamente como o orgulho de Kenji: geram ruído mental e nos paralisam antes mesmo de agirmos. Praticar o Shoshin atualmente é ter a coragem de silenciar a vaidade, deixar de lado a comparação e encarar suas metas com a humildade de quem está começando do zero — sem nada a provar, apenas focado em aprender, ajustar e evoluir.',
+      },
+      {
+        type: 'paragraph',
+        text: 'No entanto, esvaziar a mente para agir é apenas metade do caminho; a verdadeira maestria exige que essa presença não se perca no instante em que a flecha parte. É exatamente essa continuidade que nos leva ao Zanshin.',
+      },
+      {
+        type: 'concept',
+        conceptName: 'Zanshin',
+        text: 'É a "mente que permanece" — a manutenção da atenção, da postura e do controle mesmo após a ação ser executada. Kenji não baixa o arco nem se distrai assim que solta a corda; ele continua inteiro no disparo. Em um mundo moderno dominado por notificações, pressa e recompensas instantâneas, o Zanshin se tornou uma habilidade rara. Hoje, é comum nos dedicarmos com intensidade até entregar um projeto, concluir uma tarefa ou alcançar uma meta, mas desligarmos a atenção no segundo seguinte — relaxando demais diante de uma vitória ou desmoronando diante de um erro. Trazer o Zanshin para a rotina atual é entender que o foco não é um interruptor que se apaga no impacto. É sustentar a lucidez depois que o esforço termina: observar o resultado com calma, manter a disciplina mesmo quando ninguém está olhando e permanecer pronto para o próximo passo. Assim, ir atrás de um objetivo deixa de ser uma corrida exaustiva e passa a ser um estado constante de presença.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Nesse capítulo, vimos por meio da jornada de Kenji que técnica e obstinação não bastam quando o orgulho e a ansiedade tomam conta da mente. No escuro absoluto, o arqueiro revelou o poder de dois conceitos trabalhando lado a lado: o Shoshin, a coragem de abandonar o ego para agir com a mente limpa de um principiante, e o Zanshin — que já vimos anteriormente, no Capítulo 1, mas que aqui aprofundamos ao vê-lo atuar em conjunto, sustentando a atenção e o controle mesmo após a flecha partir.',
+      },
+      {
+        type: 'paragraph',
+        text: 'A última lição que fica é direta: o maior obstáculo entre você e o seu objetivo raramente é a falta de capacidade, mas o excesso de ruído interno. Quando o Shoshin limpa a vaidade antes da ação e o Zanshin sustenta a presença depois dela, a determinação se torna pura — e até os alvos mais difíceis deixam de estar no escuro.',
+      },
+    ],
+  },
 ];
 
 export const PHILOSOPHICAL_PILLARS: ConceptHighlight[] = [
@@ -359,5 +418,12 @@ export const PHILOSOPHICAL_PILLARS: ConceptHighlight[] = [
     chapterNumber: 3,
     chapterSlug: 'capitulo-3',
     summary: 'A rigidez e intervenção humana excessiva que tenta moldar o mundo à própria régua, afastando-nos da essência.',
+  },
+  {
+    name: 'Shoshin',
+    subtitle: 'A Mente de Principiante',
+    chapterNumber: 4,
+    chapterSlug: 'capitulo-4',
+    summary: 'Encarar desafios e objetivos com a mente aberta, livre da vaidade, da comparação e do medo de errar em público.',
   },
 ];
