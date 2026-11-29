@@ -44,6 +44,9 @@ export function SiteHeader({ onOpenAuth, onOpenOracle, userEmail }: SiteHeaderPr
           <a href="#pilares" className="transition-colors hover:text-[#C82E36]">
             Pilares
           </a>
+          <a href="#constelacao" className="transition-colors hover:text-[#C82E36]">
+            Constelação
+          </a>
           <a href="#como-funciona" className="transition-colors hover:text-[#C82E36]">
             Dinâmica
           </a>

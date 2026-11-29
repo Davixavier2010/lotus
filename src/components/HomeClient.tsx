@@ -10,6 +10,7 @@ import { HankoMark } from './HankoMark';
 import { BookIntro } from './BookIntro';
 import { PetalButtonLink } from './PetalButtonLink';
 import { PillarsMap } from './PillarsMap';
+import { ConceptsConstellation } from './ConceptsConstellation';
 import { BussolaIntrapessoal } from './BussolaIntrapessoal';
 import { WaitlistForm } from './WaitlistForm';
 import { ReaderAuthModal } from './ReaderAuthModal';
@@ -296,6 +297,9 @@ export function HomeClient() {
           </div>
         </section>
 
+        {/* 5.1 CONSTELAÇÃO DE CONCEITOS (MAPA DE CONEXÕES VIVAS) */}
+        <ConceptsConstellation />
+
         {/* 6. COMO FUNCIONA A LEITURA */}
         <section
           id="como-funciona"
@@ -434,7 +438,7 @@ export function HomeClient() {
             </span>
             <span>· Contos orientais sob uma ótica intrapessoal</span>
             <span className="rounded-full border border-[#141416]/20 bg-[#EDE0C8] px-2 py-0.5 text-[11px] font-medium text-[#141416]">
-              v1.2.0
+              v1.3.0
             </span>
           </div>
           <div className="flex items-center gap-4">
