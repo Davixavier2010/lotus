@@ -1,8 +1,10 @@
 export interface ConceptHighlight {
   name: string;
   subtitle: string;
-  chapterNumber: number;
+  chapterNumber: number | number[];
+  chapterLabel?: string;
   chapterSlug: string;
+  secondaryChapterSlug?: string;
   summary: string;
 }
 
@@ -346,10 +348,12 @@ export const PHILOSOPHICAL_PILLARS: ConceptHighlight[] = [
   },
   {
     name: 'Zanshin',
-    subtitle: 'Estado de Alerta Relaxado',
-    chapterNumber: 1,
+    subtitle: 'Alerta Relaxado e Continuidade',
+    chapterNumber: [1, 4],
+    chapterLabel: '1, 4',
     chapterSlug: 'capitulo-1',
-    summary: 'Mente totalmente desperta e conectada com o ambiente, sem tensão muscular ou ansiedade.',
+    secondaryChapterSlug: 'capitulo-4',
+    summary: 'A mente desperta, presente e serena sem tensão (Capítulo 1), que se sustenta com foco contínuo e disciplina mesmo após a ação ser concluída (Capítulo 4).',
   },
   {
     name: 'Sei-chō-dō',
@@ -420,12 +424,5 @@ export const PHILOSOPHICAL_PILLARS: ConceptHighlight[] = [
     chapterNumber: 4,
     chapterSlug: 'capitulo-4',
     summary: 'Encarar desafios e objetivos com a mente aberta, livre da vaidade, da comparação e do medo de errar em público.',
-  },
-  {
-    name: 'Zanshin',
-    subtitle: 'A Mente que Permanece',
-    chapterNumber: 4,
-    chapterSlug: 'capitulo-4',
-    summary: 'Sustentar a atenção, a compostura e a disciplina serena mesmo após a ação ser executada, mantendo o foco contínuo.',
   },
 ];

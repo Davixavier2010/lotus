@@ -21,10 +21,24 @@ export function PillarsMap() {
     PHILOSOPHICAL_PILLARS[0]
   );
 
+  function matchesChapter(pillar: ConceptHighlight, chapterVal: number): boolean {
+    if (chapterVal === 0) return true;
+    if (Array.isArray(pillar.chapterNumber)) {
+      return pillar.chapterNumber.includes(chapterVal);
+    }
+    return pillar.chapterNumber === chapterVal;
+  }
+
+  function getChapterDisplay(pillar: ConceptHighlight): string {
+    if (pillar.chapterLabel) return pillar.chapterLabel;
+    if (Array.isArray(pillar.chapterNumber)) return pillar.chapterNumber.join(', ');
+    return String(pillar.chapterNumber);
+  }
+
   const visiblePillars =
     selectedChapter === 0
       ? PHILOSOPHICAL_PILLARS
-      : PHILOSOPHICAL_PILLARS.filter((p) => p.chapterNumber === selectedChapter);
+      : PHILOSOPHICAL_PILLARS.filter((p) => matchesChapter(p, selectedChapter));
 
   return (
     <div className="space-y-8">
@@ -48,7 +62,7 @@ export function PillarsMap() {
                     filter.value === 0
                       ? PHILOSOPHICAL_PILLARS[0]
                       : PHILOSOPHICAL_PILLARS.find(
-                          (p) => p.chapterNumber === filter.value
+                          (p) => matchesChapter(p, filter.value)
                         );
                   if (firstMatch) setActivePillar(firstMatch);
                 }}
@@ -99,7 +113,7 @@ export function PillarsMap() {
                     isActive ? 'text-[#FAF6EB]/85' : 'text-[#4A463F]'
                   }`}
                 >
-                  Cap. {pillar.chapterNumber}
+                  Cap. {getChapterDisplay(pillar)}
                 </span>
               </button>
             );
@@ -116,7 +130,7 @@ export function PillarsMap() {
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-xs font-medium text-[#C82E36]">
-                Capítulo {activePillar.chapterNumber} · {activePillar.subtitle}
+                Capítulo {getChapterDisplay(activePillar)} · {activePillar.subtitle}
               </p>
               <h3 className="mt-1 font-serif-editorial text-2xl font-medium text-[#000000]">
                 {activePillar.name}
@@ -128,14 +142,28 @@ export function PillarsMap() {
             {activePillar.summary}
           </p>
 
-          <div className="mt-6 border-t border-[#141416]/12 pt-4">
+          <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-[#141416]/12 pt-4">
             <Link
               href={`/capitulos/${activePillar.chapterSlug}#reflexao`}
               className="inline-flex items-center gap-1.5 text-sm font-medium text-[#C82E36] transition-colors hover:text-[#A82229]"
             >
-              <span>Ler no Capítulo {activePillar.chapterNumber}</span>
+              <span>
+                {Array.isArray(activePillar.chapterNumber)
+                  ? 'Ler no Capítulo 1'
+                  : `Ler no Capítulo ${activePillar.chapterNumber}`}
+              </span>
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
+
+            {activePillar.secondaryChapterSlug && (
+              <Link
+                href={`/capitulos/${activePillar.secondaryChapterSlug}#reflexao`}
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#4A463F] transition-colors hover:text-[#C82E36]"
+              >
+                <span>Ler no Capítulo 4</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            )}
           </div>
         </motion.div>
       </div>
