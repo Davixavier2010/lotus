@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Spectral, Hanken_Grotesk, Noto_Serif_JP } from 'next/font/google';
 import { getSiteUrl } from '@/lib/site-url';
 import { FullBookAudioProvider } from '@/components/FullBookAudioContext';
+import { CookieConsentBanner } from '@/components/CookieConsentBanner';
 import './globals.css';
 
 const spectral = Spectral({
@@ -95,6 +96,7 @@ export default function RootLayout({
     >
       <body className="min-h-screen bg-[var(--washi-bg)] text-[#141416] antialiased">
         <FullBookAudioProvider>{children}</FullBookAudioProvider>
+        <CookieConsentBanner />
       </body>
     </html>
   );
