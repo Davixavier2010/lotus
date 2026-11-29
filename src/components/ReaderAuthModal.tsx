@@ -175,7 +175,7 @@ export function ReaderAuthModal({
                   </h2>
                   <p className="mt-1.5 text-xs leading-relaxed text-[#4A463F] dark:text-[#A8A092]">
                     {initialReason ||
-                      'Desbloqueie o sublinhado de trechos favoritos, compartilhamento direto e sincronização do seu progresso.'}
+                      'Desbloqueie a Reflexão de Lótus, sublinhado de trechos e receba novidades e novos capítulos.'}
                   </p>
                 </div>
 
@@ -286,7 +286,7 @@ export function ReaderAuthModal({
                       'Liberando acesso...'
                     ) : mode === 'signup' ? (
                       <>
-                        <span>Criar Conta e Desbloquear Recursos</span>
+                        <span>Cadastrar e Desbloquear Acesso</span>
                         <ArrowRight className="h-4 w-4" />
                       </>
                     ) : (

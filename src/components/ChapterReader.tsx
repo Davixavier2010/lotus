@@ -179,10 +179,13 @@ export function ChapterReader({
     }
   }, []);
 
-  // Se o usuário chegou via link direto #reflexao (ex: Mapa de Pilares), abre a reflexão
+  // Se o usuário chegou via link direto #reflexao (ex: Mapa de Pilares), abre a reflexão se estiver autenticado
   useEffect(() => {
     if (typeof window !== 'undefined' && window.location.hash === '#reflexao') {
-      setReflectionUnlocked(true);
+      const savedLead = window.localStorage.getItem('lotus_reader_lead');
+      if (savedLead || userEmail) {
+        setReflectionUnlocked(true);
+      }
     }
     const savedSize = typeof window !== 'undefined' ? (window.localStorage.getItem('lotus_fontsize') as 'sm' | 'base' | 'lg' | null) : null;
     if (savedSize && ['sm', 'base', 'lg'].includes(savedSize)) {
@@ -302,6 +305,12 @@ export function ChapterReader({
   }, [chapter.slug]);
 
   async function handleUnlockReflection() {
+    if (!userEmail) {
+      setAuthReason('Cadastre-se gratuitamente para desbloquear a Reflexão de Lótus e entrar na lista de acompanhamento de novos capítulos.');
+      setAuthOpen(true);
+      return;
+    }
+
     setReflectionUnlocked(true);
 
     if (userEmail && isSupabaseConfigured()) {
@@ -867,7 +876,12 @@ export function ChapterReader({
           setAuthReason(null);
         }}
         userEmail={userEmail}
-        onAuthChange={setUserEmail}
+        onAuthChange={(email) => {
+          setUserEmail(email);
+          if (email) {
+            setReflectionUnlocked(true);
+          }
+        }}
         initialReason={authReason}
       />
 
