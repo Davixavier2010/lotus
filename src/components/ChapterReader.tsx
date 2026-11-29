@@ -72,6 +72,7 @@ export function ChapterReader({
   const [noteStatus, setNoteStatus] = useState<'idle' | 'saving' | 'saved'>('idle');
   const [userEmail, setUserEmail] = useState<string | null>(null);
   const [authOpen, setAuthOpen] = useState(false);
+  const [authReason, setAuthReason] = useState<string | null>(null);
   const [fontSize, setFontSize] = useState<'sm' | 'base' | 'lg'>('base');
   const [copiedShare, setCopiedShare] = useState(false);
   const [immersiveMode, setImmersiveMode] = useState(false);
@@ -111,6 +112,14 @@ export function ChapterReader({
 
   function handleSaveCurrentSelection() {
     if (!selectionPopup || !selectionPopup.text.trim()) return;
+
+    // Se o leitor ainda não é cadastrado, exige cadastro gratuito para liberar o sublinhado
+    if (!userEmail) {
+      setAuthReason('Cadastre-se gratuitamente para sublinhar e guardar seus trechos favoritos do livro.');
+      setAuthOpen(true);
+      return;
+    }
+
     const cleanText = selectionPopup.text.trim();
     const alreadySaved = highlights.some(
       (h) => h.text.trim().toLowerCase() === cleanText.toLowerCase()
@@ -201,6 +210,12 @@ export function ChapterReader({
   }[fontSize];
 
   async function handleShare() {
+    if (!userEmail) {
+      setAuthReason('Cadastre-se gratuitamente com seu e-mail ou WhatsApp para compartilhar o capítulo diretamente.');
+      setAuthOpen(true);
+      return;
+    }
+
     const url = typeof window !== 'undefined' ? window.location.href : '';
     const shareData = {
       title: `Lótus — Capítulo ${chapter.number}: ${chapter.title}`,
@@ -242,8 +257,15 @@ export function ChapterReader({
     }
   }, [chapter.slug, chapter.number, chapter.title]);
 
-  // Carrega progresso local e/ou do Supabase
+  // Carrega progresso local e/ou do Supabase e lead salvo
   useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const savedLead = window.localStorage.getItem('lotus_reader_lead');
+      if (savedLead) {
+        setUserEmail(savedLead);
+      }
+    }
+
     const localKey = `lotus_note_${chapter.slug}`;
     const savedLocal =
       typeof window !== 'undefined' ? window.localStorage.getItem(localKey) : null;
@@ -405,7 +427,14 @@ export function ChapterReader({
             {/* Botão Trechos Guardados */}
             <button
               type="button"
-              onClick={() => setDrawerOpen(true)}
+              onClick={() => {
+                if (!userEmail) {
+                  setAuthReason('Cadastre-se gratuitamente para acessar seus trechos e citações salvas.');
+                  setAuthOpen(true);
+                  return;
+                }
+                setDrawerOpen(true);
+              }}
               aria-label="Abrir Trechos Guardados"
               className="relative inline-flex items-center gap-1 rounded-md border border-[#141416]/20 p-1.5 text-xs font-medium text-[#141416] transition-colors hover:border-[#C82E36] hover:text-[#C82E36] sm:px-2.5 sm:py-1.5"
               title="Ver trechos que você sublinhou e guardou"
@@ -833,9 +862,13 @@ export function ChapterReader({
 
       <ReaderAuthModal
         isOpen={authOpen}
-        onClose={() => setAuthOpen(false)}
+        onClose={() => {
+          setAuthOpen(false);
+          setAuthReason(null);
+        }}
         userEmail={userEmail}
         onAuthChange={setUserEmail}
+        initialReason={authReason}
       />
 
       {/* Gaveta de Trechos Guardados */}
