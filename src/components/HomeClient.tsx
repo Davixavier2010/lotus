@@ -121,13 +121,9 @@ export function HomeClient() {
                 <button
                   type="button"
                   onClick={() => setAuthOpen(true)}
-                  className="inline-flex items-center gap-2.5 rounded-md bg-[#C82E36] px-6 py-3.5 text-sm font-medium text-[#FAF6EB] shadow-md transition-all hover:bg-[#A82229] hover:shadow-lg hover:scale-101"
+                  className="inline-flex items-center justify-center rounded-md bg-[#C82E36] px-6 py-3.5 text-sm font-medium text-[#FAF6EB] shadow-md transition-all hover:bg-[#A82229] hover:shadow-lg hover:scale-101"
                 >
-                  <Sparkles className="h-4 w-4 text-[#F4EEDE]" aria-hidden="true" />
-                  <span>Cadastre-se para melhor aproveitamento</span>
-                  <span className="rounded bg-[#FAF6EB]/20 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#FAF6EB]">
-                    Grátis
-                  </span>
+                  Cadastre-se para melhor aproveitamento
                 </button>
 
                 <a
