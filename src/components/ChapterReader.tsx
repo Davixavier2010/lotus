@@ -36,6 +36,8 @@ import { PurchaseOfferModal } from './PurchaseOfferModal';
 import { SavedQuotesDrawer, type SavedHighlight } from './SavedQuotesDrawer';
 import { useFullBookAudio } from './FullBookAudioContext';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
+import { hasFullAccess } from '@/lib/access';
+import { Lock } from 'lucide-react';
 
 interface ChapterReaderProps {
   chapter: ChapterData;
@@ -78,6 +80,7 @@ export function ChapterReader({
   const [copiedShare, setCopiedShare] = useState(false);
   const [immersiveMode, setImmersiveMode] = useState(false);
   const [purchaseModalOpen, setPurchaseModalOpen] = useState(false);
+  const [isPaidUser, setIsPaidUser] = useState(false);
 
   // Sublinhado Pessoal (Meus Trechos)
   const [highlights, setHighlights] = useState<SavedHighlight[]>([]);
@@ -265,6 +268,7 @@ export function ChapterReader({
   // Carrega progresso local e/ou do Supabase e lead salvo
   useEffect(() => {
     if (typeof window !== 'undefined') {
+      setIsPaidUser(hasFullAccess());
       const savedLead = window.localStorage.getItem('lotus_reader_lead');
       if (savedLead) {
         setUserEmail(savedLead);
@@ -556,6 +560,42 @@ export function ChapterReader({
         </motion.div>
 
         {/* BLOCO 1 — O CONTO */}
+        {chapter.number > 1 && !isPaidUser ? (
+          <section className="pt-12 text-center">
+            <div className="mx-auto max-w-lg rounded-2xl border border-[#141416]/15 bg-[#FAF6EB] p-8 shadow-sm dark:border-[#FAF6EB]/15 dark:bg-[#1E1E22]">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#C82E36]/10 text-[#C82E36] dark:bg-[#D94149]/20 dark:text-[#FFAAB0]">
+                <Lock className="h-6 w-6" />
+              </div>
+              <span className="mt-4 inline-block font-jp-seal text-xs tracking-wider text-[#C82E36] dark:text-[#FFAAB0]">
+                Capítulo Exclusivo da Edição Integral
+              </span>
+              <h2 className="mt-2 font-serif-editorial text-2xl sm:text-3xl font-medium text-[#141416] dark:text-[#FAF6EB]">
+                {chapter.title}
+              </h2>
+              <p className="mt-3 text-xs leading-relaxed text-[#4A463F] dark:text-[#A8A092]">
+                O <strong>Capítulo 1</strong> está disponível gratuitamente com todo o conto e a reflexão. Para acessar os Capítulos 2, 3, 4 e todos os próximos contos de Lótus, adquira a Edição Integral com Audiobook e Ebook completo.
+              </p>
+
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-center">
+                <button
+                  type="button"
+                  onClick={() => setPurchaseModalOpen(true)}
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-[#C82E36] px-6 py-3.5 text-xs font-semibold text-[#FAF6EB] shadow-md transition-all hover:bg-[#A82229] hover:shadow-lg dark:bg-[#D94149] dark:hover:bg-[#C82E36]"
+                >
+                  <span>Desbloquear por R$ 19,70</span>
+                  <ArrowRight className="h-4 w-4" />
+                </button>
+                <Link
+                  href="/capitulos/capitulo-1"
+                  className="inline-flex items-center justify-center gap-2 rounded-lg border border-[#141416]/20 bg-transparent px-5 py-3 text-xs font-medium text-[#141416] hover:border-[#141416] dark:border-[#FAF6EB]/20 dark:text-[#FAF6EB]"
+                >
+                  <span>Ler Capítulo 1 (Grátis)</span>
+                </Link>
+              </div>
+            </div>
+          </section>
+        ) : (
+          <>
         <section aria-labelledby="conto-heading" className="pt-12">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2
@@ -838,6 +878,8 @@ export function ChapterReader({
             </motion.section>
           )}
         </AnimatePresence>
+        </>
+        )}
 
         {/* Navegação de rodapé entre capítulos */}
         <nav
@@ -899,7 +941,7 @@ export function ChapterReader({
         <div className="mt-12 flex items-center justify-between border-t border-[#141416]/10 pt-6 text-xs text-[#4A463F]">
           <span>Lótus — Edição Digital do Autor</span>
           <span className="rounded border border-[#141416]/15 bg-[#FAF6EB] px-2 py-0.5 text-[11px] font-medium text-[#141416]">
-            v1.7.0
+            v1.8.0
           </span>
         </div>
       </main>
@@ -909,6 +951,8 @@ export function ChapterReader({
         onClose={() => setPurchaseModalOpen(false)}
         chapterTitle={chapter.title}
         chapterNumber={chapter.number}
+        reason={chapter.number > 1 && !isPaidUser ? 'chapter_locked' : 'chapter_completed'}
+        onAccessGranted={() => setIsPaidUser(true)}
       />
 
       <ReaderAuthModal
