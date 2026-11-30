@@ -32,7 +32,6 @@ import { HankoMark } from './HankoMark';
 import { ThemeToggle } from './ThemeToggle';
 import { ChapterAudioPlayer, type AudioSegment } from './ChapterAudioPlayer';
 import { ReaderAuthModal } from './ReaderAuthModal';
-import { PurchaseOfferModal } from './PurchaseOfferModal';
 import { SavedQuotesDrawer, type SavedHighlight } from './SavedQuotesDrawer';
 import { useFullBookAudio } from './FullBookAudioContext';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
@@ -77,7 +76,6 @@ export function ChapterReader({
   const [fontSize, setFontSize] = useState<'sm' | 'base' | 'lg'>('base');
   const [copiedShare, setCopiedShare] = useState(false);
   const [immersiveMode, setImmersiveMode] = useState(false);
-  const [purchaseModalOpen, setPurchaseModalOpen] = useState(false);
 
   // Sublinhado Pessoal (Meus Trechos)
   const [highlights, setHighlights] = useState<SavedHighlight[]>([]);
@@ -314,11 +312,6 @@ export function ChapterReader({
     }
 
     setReflectionUnlocked(true);
-
-    // Abre suavemente a oferta comemorativa de conclusão
-    setTimeout(() => {
-      setPurchaseModalOpen(true);
-    }, 1500);
 
     if (userEmail && isSupabaseConfigured()) {
       await fetch('/api/progress', {
@@ -758,31 +751,6 @@ export function ChapterReader({
                 終わり
               </p>
 
-              {/* Banner / Convite Conclusão de Leitura & Oferta Especial */}
-              <div className="mt-10 rounded-2xl border border-[#C82E36]/30 bg-gradient-to-br from-[#FAF6EB] to-[#F4EEDE] p-6 sm:p-7 shadow-sm dark:from-[#25252A] dark:to-[#1E1E22] dark:border-[#FFAAB0]/30">
-                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="space-y-1">
-                    <span className="inline-block rounded-full bg-[#C82E36]/10 px-3 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#C82E36] dark:bg-[#D94149]/20 dark:text-[#FFAAB0]">
-                      Obra Completa · R$ 19,70
-                    </span>
-                    <h3 className="font-serif-editorial text-xl sm:text-2xl font-medium text-[#141416] dark:text-[#FAF6EB]">
-                      Gostou deste capítulo? Leve a Edição Integral
-                    </h3>
-                    <p className="max-w-xl text-xs text-[#4A463F] dark:text-[#A8A092]">
-                      Garanta o Ebook completo com todos os contos, Audiobook integral (vozes masculina e feminina) e ilustrações em alta resolução.
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setPurchaseModalOpen(true)}
-                    className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 text-xs font-semibold text-white shadow-md transition-all hover:bg-[#20BA59] hover:scale-102"
-                  >
-                    <span>Ver Detalhes & Adquirir</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </button>
-                </div>
-              </div>
-
               {/* Caderno Pessoal do Leitor */}
               <div className="mt-14 rounded-xl border border-[#141416]/15 bg-[#FAF6EB] p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
@@ -896,17 +864,10 @@ export function ChapterReader({
         <div className="mt-12 flex items-center justify-between border-t border-[#141416]/10 pt-6 text-xs text-[#4A463F]">
           <span>Lótus — Edição Digital do Autor</span>
           <span className="rounded border border-[#141416]/15 bg-[#FAF6EB] px-2 py-0.5 text-[11px] font-medium text-[#141416]">
-            v1.6.0
+            v1.5.0
           </span>
         </div>
       </main>
-
-      <PurchaseOfferModal
-        isOpen={purchaseModalOpen}
-        onClose={() => setPurchaseModalOpen(false)}
-        chapterTitle={chapter.title}
-        chapterNumber={chapter.number}
-      />
 
       <ReaderAuthModal
         isOpen={authOpen}
