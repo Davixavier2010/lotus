@@ -10,7 +10,6 @@ import { HankoMark } from './HankoMark';
 import { BookIntro } from './BookIntro';
 import { PetalButtonLink } from './PetalButtonLink';
 import { PillarsMap } from './PillarsMap';
-import { ConceptsConstellation } from './ConceptsConstellation';
 import { BussolaIntrapessoal } from './BussolaIntrapessoal';
 import { WaitlistForm } from './WaitlistForm';
 import { ReaderAuthModal } from './ReaderAuthModal';
@@ -296,9 +295,6 @@ export function HomeClient() {
             </div>
           </div>
         </section>
-
-        {/* 5.1 CONSTELAÇÃO DE CONCEITOS (MAPA DE CONEXÕES VIVAS) */}
-        <ConceptsConstellation />
 
         {/* 6. COMO FUNCIONA A LEITURA */}
         <section
