@@ -759,29 +759,26 @@ export function ChapterReader({
               </p>
 
               {/* Banner / Convite Conclusão de Leitura & Oferta Especial */}
-              <div className="mt-12 rounded-2xl border border-[#141416]/15 bg-[#FAF6EB] p-6 sm:p-7 shadow-xs dark:border-[#FAF6EB]/15 dark:bg-[#1E1E22]">
-                <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="space-y-1.5">
-                    <div className="flex items-center gap-2">
-                      <HankoMark size="sm" label="蓮" />
-                      <span className="font-jp-seal text-xs text-[#C82E36] dark:text-[#FFAAB0]">
-                        Edição Integral do Autor
-                      </span>
-                    </div>
+              <div className="mt-10 rounded-2xl border border-[#C82E36]/30 bg-gradient-to-br from-[#FAF6EB] to-[#F4EEDE] p-6 sm:p-7 shadow-sm dark:from-[#25252A] dark:to-[#1E1E22] dark:border-[#FFAAB0]/30">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="space-y-1">
+                    <span className="inline-block rounded-full bg-[#C82E36]/10 px-3 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-[#C82E36] dark:bg-[#D94149]/20 dark:text-[#FFAAB0]">
+                      Obra Completa · R$ 19,70
+                    </span>
                     <h3 className="font-serif-editorial text-xl sm:text-2xl font-medium text-[#141416] dark:text-[#FAF6EB]">
-                      Gostou deste capítulo? Leve a Coleção Completa
+                      Gostou deste capítulo? Leve a Edição Integral
                     </h3>
-                    <p className="max-w-xl text-xs leading-relaxed text-[#4A463F] dark:text-[#A8A092]">
-                      Garanta o Ebook completo de Lótus, Audiobook integral narrado (vozes masculina e feminina), ilustrações em alta resolução e novos capítulos por <strong>R$ 19,70</strong>.
+                    <p className="max-w-xl text-xs text-[#4A463F] dark:text-[#A8A092]">
+                      Garanta o Ebook completo com todos os contos, Audiobook integral (vozes masculina e feminina) e ilustrações em alta resolução.
                     </p>
                   </div>
                   <button
                     type="button"
                     onClick={() => setPurchaseModalOpen(true)}
-                    className="inline-flex shrink-0 items-center justify-center gap-2.5 rounded-lg bg-[#C82E36] px-5 py-3 text-xs font-semibold text-[#FAF6EB] shadow-md transition-all hover:bg-[#A82229] hover:shadow-lg hover:scale-101 active:scale-98 dark:bg-[#D94149] dark:hover:bg-[#C82E36]"
+                    className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-[#25D366] px-5 py-3 text-xs font-semibold text-white shadow-md transition-all hover:bg-[#20BA59] hover:scale-102"
                   >
                     <span>Ver Detalhes & Adquirir</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
+                    <ArrowRight className="h-4 w-4" />
                   </button>
                 </div>
               </div>
@@ -899,7 +896,7 @@ export function ChapterReader({
         <div className="mt-12 flex items-center justify-between border-t border-[#141416]/10 pt-6 text-xs text-[#4A463F]">
           <span>Lótus — Edição Digital do Autor</span>
           <span className="rounded border border-[#141416]/15 bg-[#FAF6EB] px-2 py-0.5 text-[11px] font-medium text-[#141416]">
-            v1.7.0
+            v1.6.0
           </span>
         </div>
       </main>
