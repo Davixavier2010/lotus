@@ -18,7 +18,7 @@ import { PurchaseOfferModal } from './PurchaseOfferModal';
 import { QuoteOracleModal } from './QuoteOracleModal';
 import { useFullBookAudio } from './FullBookAudioContext';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
-import { hasFullAccess } from '@/lib/access';
+import { hasFullAccess, checkAndSyncAdminAccess } from '@/lib/access';
 import { Lock } from 'lucide-react';
 
 export function HomeClient() {
@@ -39,6 +39,9 @@ export function HomeClient() {
   useEffect(() => {
     if (typeof window !== 'undefined') {
       setIsPaidUser(hasFullAccess());
+      checkAndSyncAdminAccess().then((hasAccess) => {
+        if (hasAccess) setIsPaidUser(true);
+      });
       try {
         const saved = window.localStorage.getItem('lotus_last_read');
         if (saved) {
@@ -499,7 +502,7 @@ export function HomeClient() {
             </span>
             <span>· Contos orientais sob uma ótica intrapessoal</span>
             <span className="rounded-full border border-[#141416]/20 bg-[#EDE0C8] px-2 py-0.5 text-[11px] font-medium text-[#141416]">
-              v1.8.0
+              v1.9.0
             </span>
           </div>
           <div className="flex items-center gap-4">
