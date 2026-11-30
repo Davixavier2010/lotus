@@ -14,21 +14,15 @@ import { ConceptsConstellation } from './ConceptsConstellation';
 import { BussolaIntrapessoal } from './BussolaIntrapessoal';
 import { WaitlistForm } from './WaitlistForm';
 import { ReaderAuthModal } from './ReaderAuthModal';
-import { PurchaseOfferModal } from './PurchaseOfferModal';
 import { QuoteOracleModal } from './QuoteOracleModal';
 import { useFullBookAudio } from './FullBookAudioContext';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
-import { hasFullAccess } from '@/lib/access';
-import { Lock } from 'lucide-react';
 
 export function HomeClient() {
   const shouldReduceMotion = useReducedMotion();
   const { startFullBook } = useFullBookAudio();
   const [authOpen, setAuthOpen] = useState(false);
   const [oracleOpen, setOracleOpen] = useState(false);
-  const [purchaseModalOpen, setPurchaseModalOpen] = useState(false);
-  const [targetLockedChapter, setTargetLockedChapter] = useState<{ number: number; title: string } | null>(null);
-  const [isPaidUser, setIsPaidUser] = useState(false);
   const [userEmail, setUserEmail] = useState<string | null>(null);
   const [lastRead, setLastRead] = useState<{
     slug: string;
@@ -38,7 +32,6 @@ export function HomeClient() {
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      setIsPaidUser(hasFullAccess());
       try {
         const saved = window.localStorage.getItem('lotus_last_read');
         if (saved) {
@@ -218,118 +211,64 @@ export function HomeClient() {
             </div>
 
             <div className="mt-10 divide-y divide-[#141416]/15 border-y border-[#141416]/15">
-              {CHAPTERS.map((chapter) => {
-                const isFree = chapter.number === 1;
-                const isLocked = !isFree && !isPaidUser;
+              {CHAPTERS.map((chapter) => (
+                <article
+                  key={chapter.slug}
+                  className="grid gap-6 py-8 md:grid-cols-12 md:items-center"
+                >
+                  <div className="flex items-center gap-4 md:col-span-3">
+                    <img
+                      src={chapter.openingIllustration.src}
+                      alt={chapter.openingIllustration.alt}
+                      className="h-16 w-16 shrink-0 rounded object-contain mix-blend-multiply sm:h-20 sm:w-20"
+                    />
+                    <div>
+                      <span className="text-xs font-medium text-[#C82E36]">
+                        Capítulo {chapter.number}
+                      </span>
+                      <p className="mt-1 text-xs text-[#4A463F]">{chapter.pagesLabel}</p>
+                      <span className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-medium text-[#4A463F]/85">
+                        <Clock className="h-3 w-3 text-[#C82E36]" aria-hidden="true" />
+                        {estimateReadingTime(chapter).label}
+                      </span>
+                    </div>
+                  </div>
 
-                return (
-                  <article
-                    key={chapter.slug}
-                    className={`grid gap-6 py-8 md:grid-cols-12 md:items-center transition-all ${
-                      isLocked ? 'opacity-65 hover:opacity-85' : 'opacity-100'
-                    }`}
-                  >
-                    <div className="flex items-center gap-4 md:col-span-3">
-                      <div className="relative">
-                        <img
-                          src={chapter.openingIllustration.src}
-                          alt={chapter.openingIllustration.alt}
-                          className={`h-16 w-16 shrink-0 rounded object-contain mix-blend-multiply sm:h-20 sm:w-20 ${
-                            isLocked ? 'grayscale-[50%]' : ''
-                          }`}
-                        />
-                        {isLocked && (
-                          <div className="absolute inset-0 flex items-center justify-center rounded bg-[#141416]/30 backdrop-blur-[1px]">
-                            <Lock className="h-5 w-5 text-[#FAF6EB]" />
-                          </div>
-                        )}
-                      </div>
-                      <div>
-                        <div className="flex items-center gap-1.5">
-                          <span className={`text-xs font-medium ${isLocked ? 'text-[#4A463F]' : 'text-[#C82E36]'}`}>
-                            Capítulo {chapter.number}
-                          </span>
-                          {isFree ? (
-                            <span className="rounded bg-[#C82E36]/10 px-1.5 py-0.2 text-[9px] font-semibold text-[#C82E36] dark:bg-[#D94149]/15 dark:text-[#FFAAB0]">
-                              GRATUITO
-                            </span>
-                          ) : (
-                            <span className="rounded border border-[#141416]/20 bg-[#EDE0C8]/60 px-1.5 py-0.2 text-[9px] font-semibold text-[#4A463F] dark:border-[#FAF6EB]/20 dark:bg-[#25252A] dark:text-[#A8A092]">
-                              EDIÇÃO INTEGRAL
-                            </span>
-                          )}
-                        </div>
-                        <p className="mt-1 text-xs text-[#4A463F]">{chapter.pagesLabel}</p>
-                        <span className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-medium text-[#4A463F]/85">
-                          <Clock className="h-3 w-3 text-[#C82E36]" aria-hidden="true" />
-                          {estimateReadingTime(chapter).label}
+                  <div className="md:col-span-6">
+                    <h3 className="font-serif-editorial text-2xl font-medium text-[#000000]">
+                      <Link
+                        href={`/capitulos/${chapter.slug}`}
+                        className="transition-colors hover:text-[#C82E36]"
+                      >
+                        “{chapter.title}”
+                      </Link>
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#4A463F]">
+                      {chapter.originNote}
+                    </p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {chapter.concepts.map((concept) => (
+                        <span
+                          key={concept}
+                          className="rounded border border-[#141416]/15 bg-[#F4EEDE] px-2.5 py-0.5 text-xs font-medium text-[#141416]"
+                        >
+                          {concept}
                         </span>
-                      </div>
+                      ))}
                     </div>
+                  </div>
 
-                    <div className="md:col-span-6">
-                      <h3 className="font-serif-editorial text-2xl font-medium text-[#000000]">
-                        {isLocked ? (
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setTargetLockedChapter({ number: chapter.number, title: chapter.title });
-                              setPurchaseModalOpen(true);
-                            }}
-                            className="text-left transition-colors hover:text-[#C82E36]"
-                          >
-                            “{chapter.title}”
-                          </button>
-                        ) : (
-                          <Link
-                            href={`/capitulos/${chapter.slug}`}
-                            className="transition-colors hover:text-[#C82E36]"
-                          >
-                            “{chapter.title}”
-                          </Link>
-                        )}
-                      </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-[#4A463F]">
-                        {chapter.originNote}
-                      </p>
-                      <div className="mt-3 flex flex-wrap gap-2">
-                        {chapter.concepts.map((concept) => (
-                          <span
-                            key={concept}
-                            className="rounded border border-[#141416]/15 bg-[#F4EEDE] px-2.5 py-0.5 text-xs font-medium text-[#141416]"
-                          >
-                            {concept}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="flex md:col-span-3 md:justify-end">
-                      {isLocked ? (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setTargetLockedChapter({ number: chapter.number, title: chapter.title });
-                            setPurchaseModalOpen(true);
-                          }}
-                          className="inline-flex items-center gap-2 rounded-md border border-[#141416]/40 bg-[#FAF6EB] px-4 py-2.5 text-sm font-medium text-[#141416] transition-colors hover:border-[#C82E36] hover:text-[#C82E36] dark:border-[#FAF6EB]/40 dark:bg-[#202025] dark:text-[#FAF6EB]"
-                        >
-                          <Lock className="h-3.5 w-3.5 text-[#C82E36]" />
-                          <span>Desbloquear</span>
-                        </button>
-                      ) : (
-                        <PetalButtonLink
-                          href={`/capitulos/${chapter.slug}`}
-                          className="inline-flex items-center gap-2 rounded-md border border-[#141416] px-4 py-2.5 text-sm font-medium text-[#141416] transition-colors hover:bg-[#141416] hover:text-[#F4EEDE]"
-                        >
-                          <span>Ler capítulo</span>
-                          <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                        </PetalButtonLink>
-                      )}
-                    </div>
-                  </article>
-                );
-              })}
+                  <div className="flex md:col-span-3 md:justify-end">
+                    <PetalButtonLink
+                      href={`/capitulos/${chapter.slug}`}
+                      className="inline-flex items-center gap-2 rounded-md border border-[#141416] px-4 py-2.5 text-sm font-medium text-[#141416] transition-colors hover:bg-[#141416] hover:text-[#F4EEDE]"
+                    >
+                      <span>Ler capítulo</span>
+                      <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                    </PetalButtonLink>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
@@ -499,7 +438,7 @@ export function HomeClient() {
             </span>
             <span>· Contos orientais sob uma ótica intrapessoal</span>
             <span className="rounded-full border border-[#141416]/20 bg-[#EDE0C8] px-2 py-0.5 text-[11px] font-medium text-[#141416]">
-              v1.8.0
+              v1.7.0
             </span>
           </div>
           <div className="flex items-center gap-4">
@@ -519,15 +458,6 @@ export function HomeClient() {
         onClose={() => setAuthOpen(false)}
         userEmail={userEmail}
         onAuthChange={setUserEmail}
-      />
-
-      <PurchaseOfferModal
-        isOpen={purchaseModalOpen}
-        onClose={() => setPurchaseModalOpen(false)}
-        chapterNumber={targetLockedChapter?.number}
-        chapterTitle={targetLockedChapter?.title}
-        reason="chapter_locked"
-        onAccessGranted={() => setIsPaidUser(true)}
       />
 
       <QuoteOracleModal
