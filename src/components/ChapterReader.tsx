@@ -36,7 +36,7 @@ import { PurchaseOfferModal } from './PurchaseOfferModal';
 import { SavedQuotesDrawer, type SavedHighlight } from './SavedQuotesDrawer';
 import { useFullBookAudio } from './FullBookAudioContext';
 import { createClient, isSupabaseConfigured } from '@/lib/supabase/client';
-import { hasFullAccess, checkAndSyncAdminAccess } from '@/lib/access';
+import { hasFullAccess } from '@/lib/access';
 import { Lock } from 'lucide-react';
 
 interface ChapterReaderProps {
@@ -269,9 +269,6 @@ export function ChapterReader({
   useEffect(() => {
     if (typeof window !== 'undefined') {
       setIsPaidUser(hasFullAccess());
-      checkAndSyncAdminAccess().then((hasAccess) => {
-        if (hasAccess) setIsPaidUser(true);
-      });
       const savedLead = window.localStorage.getItem('lotus_reader_lead');
       if (savedLead) {
         setUserEmail(savedLead);
@@ -944,7 +941,7 @@ export function ChapterReader({
         <div className="mt-12 flex items-center justify-between border-t border-[#141416]/10 pt-6 text-xs text-[#4A463F]">
           <span>Lótus — Edição Digital do Autor</span>
           <span className="rounded border border-[#141416]/15 bg-[#FAF6EB] px-2 py-0.5 text-[11px] font-medium text-[#141416]">
-            v1.9.0
+            v1.8.0
           </span>
         </div>
       </main>

@@ -15,7 +15,6 @@ import {
 import { createClient } from '@/lib/supabase/client';
 import { HankoMark } from './HankoMark';
 import { ThemeToggle } from './ThemeToggle';
-import { grantAdminFullAccess, revokeAdminFullAccess } from '@/lib/access';
 
 interface Subscriber {
   id: string;
@@ -75,7 +74,6 @@ export function AdminDashboard() {
           chapterStats: ChapterStat[];
         };
         setAdminEmail(json.adminEmail);
-        grantAdminFullAccess(json.adminEmail);
         setSubscribers(json.subscribers);
         setChapterStats(json.chapterStats);
       }
@@ -112,7 +110,6 @@ export function AdminDashboard() {
   }
 
   async function handleSignOut() {
-    revokeAdminFullAccess();
     const supabase = createClient();
     if (!supabase) return;
     await supabase.auth.signOut();
